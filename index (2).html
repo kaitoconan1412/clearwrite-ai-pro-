@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111a32">
+<title>ClearWrite AI Pro</title>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#172033;--muted:#68738a;--line:#e3e8f1;--blue:#3858d6;--bluebg:#edf1ff;--green:#16865b;--amber:#8a6415;--shadow:0 10px 30px #17264a0c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#111a32;color:#fff;padding:18px max(16px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-size:22px;font-weight:850;letter-spacing:.2px}.brand span{color:#9db0ff}.tag{font-size:12px;color:#c6d0eb}
+main{max-width:1180px;margin:26px auto;padding:0 16px}.hero h1{font-size:clamp(26px,4vw,38px);margin:0 0 4px}.hero p{color:var(--muted);margin:0 0 18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:12px;font-weight:750;cursor:pointer;color:#39445b}.tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+h2{font-size:20px;margin:0 0 4px}.sub{font-size:13px;color:var(--muted);margin:0 0 16px}
+label{display:block;font-weight:700;margin:12px 0 6px}textarea,input,select{width:100%;border:1px solid #d9dfeb;border-radius:11px;padding:12px;font:inherit;color:var(--ink);background:#fff}
+textarea{min-height:195px;resize:vertical}textarea:focus,input:focus,select:focus{outline:2px solid #aab8ff;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.btn{border:0;border-radius:11px;padding:10px 15px;font-weight:750;cursor:pointer;background:var(--blue);color:#fff}.btn.secondary{background:var(--bluebg);color:var(--blue)}.btn.ghost{background:#f0f2f7;color:#3c465b}.btn:disabled{opacity:.5;cursor:not-allowed}
+.result{white-space:pre-wrap;background:#f8f9fc;border:1px solid var(--line);border-radius:12px;padding:14px;min-height:110px;overflow-wrap:anywhere}
+.stat{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.pill{background:#f1f4fa;border-radius:99px;padding:5px 10px;font-size:12px;color:#47536c}
+.notice{padding:12px 14px;background:#fff8e7;border:1px solid #f1dfac;border-radius:12px;color:#6d571e;font-size:13px;margin-top:14px}
+.success{background:#eaf8f1;border-color:#b9e6ce;color:#176342}.error{background:#fff0f0;border-color:#f0caca;color:#8c2929}
+.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}.score{font-size:34px;font-weight:850;color:var(--blue)}.match{background:#ffe49a;border-radius:3px;padding:1px 2px}.filebox{border:1px dashed #b8c3d7;border-radius:12px;padding:14px;background:#fafbfe}
+footer{max-width:1180px;margin:20px auto 40px;padding:0 16px;color:var(--muted);font-size:12px}
+a{color:var(--blue)}.badge{display:inline-block;padding:3px 8px;border-radius:99px;background:#edf1ff;color:#3858d6;font-size:11px;font-weight:750}
+@media(max-width:760px){header{align-items:flex-start;flex-direction:column}.grid,.grid3{grid-template-columns:1fr}.panel{padding:15px}textarea{min-height:165px}.tab{font-size:13px;padding:9px 11px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">Clear<span>Write</span> AI Pro</div><div class="tag">Academic writing • Document tools • Similarity review</div></div><div class="tag">Free browser version · GitHub Pages</div></header>
+<main>
+<section class="hero"><h1>Your academic writing workspace</h1><p>Improve clarity, inspect text overlap, upload documents and export a review report.</p></section>
+<div class="tabs">
+<button class="tab active" data-tab="human">✦ Humanizer / Rewriter</button>
+<button class="tab" data-tab="plag">⌕ Plagiarism review</button>
+<button class="tab" data-tab="files">⇧ PDF / DOCX upload</button>
+<button class="tab" data-tab="report">▤ Reports</button>
+<button class="tab" data-tab="settings">⚙ Settings</button>
+</div>
+
+<section id="human" class="panel">
+<h2>AI-style writing improver</h2><p class="sub">Make your writing clearer and more natural. This offline mode applies conservative editing suggestions; connect a compatible AI API in Settings for model-powered rewriting.</p>
+<label for="humanInput">Your text</label><textarea id="humanInput" placeholder="Paste your paragraph, essay or assignment here..."></textarea>
+<div class="grid">
+<div><label for="humanLang">Language</label><select id="humanLang"><option value="en">English</option><option value="ms">Bahasa Melayu</option></select></div>
+<div><label for="humanTone">Tone</label><select id="humanTone"><option value="academic">Academic and clear</option><option value="natural">Simple and natural</option><option value="formal">Formal</option></select></div>
+</div>
+<div class="actions"><button class="btn" id="rewriteBtn">Improve writing</button><button class="btn secondary" id="copyRewrite">Copy result</button><button class="btn ghost" id="clearRewrite">Clear</button></div>
+<label>Revised text</label><div id="rewriteOutput" class="result">Your revised text will appear here.</div>
+<div class="stat"><span class="pill" id="humanWords">0 words</span><span class="pill" id="humanChars">0 characters</span></div>
+<div class="notice">Use this to improve expression, not to disguise authorship or evade AI detectors. Always check meaning, add your own analysis and cite sources.</div>
+</section>
+
+<section id="plag" class="panel hidden">
+<h2>Similarity / plagiarism review</h2><p class="sub">Get a Turnitin-style percentage display by comparing your draft with reference passages you supply. You can also open exact-phrase searches on the public web.</p>
+<label for="draftText">Document text to check</label><textarea id="draftText" placeholder="Paste your essay or assignment here, or import a document in the upload tab..."></textarea>
+<label for="sourceText">Reference/source passages (separate sources with a line containing ---)</label><textarea id="sourceText" placeholder="Paste source passage 1&#10;---&#10;Paste source passage 2"></textarea>
+<div class="grid">
+<div><label for="phraseSize">Phrase matching sensitivity</label><select id="phraseSize"><option value="4">4-word phrases (more sensitive)</option><option value="5" selected>5-word phrases (balanced)</option><option value="7">7-word phrases (stricter)</option></select></div>
+<div><label for="webPhraseCount">Web search phrases</label><select id="webPhraseCount"><option value="2">2 phrases</option><option value="3" selected>3 phrases</option><option value="5">5 phrases</option></select></div>
+</div>
+<div class="actions"><button class="btn" id="compareBtn">Run comparison</button><button class="btn secondary" id="webBtn">Search web phrases</button><button class="btn ghost" id="clearPlag">Clear</button></div>
+<div id="plagOutput" class="result" style="margin-top:14px">Your comparison report will appear here.</div>
+<div class="notice">This is a basic local text-overlap checker, not Turnitin. It cannot access private student-paper repositories, subscription databases or Turnitin's proprietary index. Similarity is not proof of plagiarism; properly quoted and cited text may also match.</div>
+</section>
+
+<section id="files" class="panel hidden">
+<h2>Upload PDF, DOCX or TXT</h2><p class="sub">Extract text locally in your browser, then send it to the writing improver or similarity review.</p>
+<div class="filebox"><label for="fileInput">Choose a document</label><input id="fileInput" type="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"><div class="small muted" id="fileStatus">Supported: PDF, DOCX and TXT. Scanned/image-only PDFs may not contain extractable text.</div></div>
+<div class="actions"><button class="btn" id="toHuman" disabled>Send extracted text to Humanizer</button><button class="btn secondary" id="toPlag" disabled>Send extracted text to Similarity Checker</button><button class="btn ghost" id="downloadText" disabled>Download extracted TXT</button></div>
+<label>Extracted document text</label><div id="extractedText" class="result">Extracted text will appear here.</div>
+<div class="notice">Files are processed in your browser. The website does not upload them to a server. PDF and DOCX parsing libraries are loaded from public CDNs; an internet connection is needed for those libraries.</div>
+</section>
+
+<section id="report" class="panel hidden">
+<h2>Review report</h2><p class="sub">Create a downloadable report from the most recent similarity comparison and writing review.</p>
+<div id="reportSummary" class="result">Run a similarity comparison or improve some writing to populate your report.</div>
+<div class="actions"><button class="btn" id="downloadReport">Download report (.txt)</button><button class="btn secondary" id="printReport">Print report / Save as PDF</button></div>
+<div class="notice">Reports describe this tool's local checks only. Do not present them as official Turnitin reports or institutional plagiarism decisions.</div>
+</section>
+
+<section id="settings" class="panel hidden">
+<h2>Settings and optional AI connection</h2><p class="sub">The free browser tools work without an API. For genuine model-powered rewriting, connect your own compatible endpoint through a secure backend.</p>
+<div class="notice error"><b>Security:</b> Do not paste a private API key into this public GitHub Pages website. Anyone can inspect the site's JavaScript and steal a key. Use a server-side proxy with environment secrets instead.</div>
+<label for="apiEndpoint">Optional AI endpoint URL</label><input id="apiEndpoint" type="url" placeholder="https://your-secure-backend.example.com/rewrite">
+<label for="apiModel">Model name (if required by your endpoint)</label><input id="apiModel" placeholder="e.g. your-model-name">
+<div class="actions"><button class="btn secondary" id="saveSettings">Save endpoint settings on this device</button><button class="btn ghost" id="testEndpoint">Test endpoint</button></div>
+<div id="settingsStatus" class="small muted" style="margin-top:10px">No AI endpoint configured. Offline writing suggestions remain available.</div>
+<p class="small muted">Expected endpoint contract: POST JSON <code>{"text":"...","language":"en","tone":"academic"}</code> and return JSON <code>{"rewrittenText":"..."}</code>. Configure CORS and authentication on your server. Never expose provider secrets in frontend code.</p>
+</section>
+</main>
+<footer>ClearWrite AI Pro · Independent educational tool · Not affiliated with Turnitin. Avoid entering confidential or personally identifying information. GitHub Pages repositories and published sites may be public.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let extracted='',lastSimilarity='',lastRewrite='';
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');['human','plag','files','report','settings'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));}));
+function wordCount(s){return (s.trim().match(/\S+/g)||[]).length}
+function copyText(s){if(!s)return; if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(s).then(()=>alert('Copied to clipboard.')).catch(()=>alert('Copy failed. Please select and copy manually.'));}else{alert('Clipboard permission unavailable. Please select and copy the text manually.');}}
+function saveFile(name,content,type='text/plain'){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+function offlineRewrite(text,lang,tone){
+ let t=text.trim();if(!t)return '';
+ if(lang==='en'){
+  const swaps=[[/\bin order to\b/gi,'to'],[/\bdue to the fact that\b/gi,'because'],[/\bat this point in time\b/gi,'currently'],[/\butilize\b/gi,'use'],[/\ba large number of\b/gi,'many'],[/\bthe reason why\b/gi,'the reason'],[/\bfor the purpose of\b/gi,'for']];
+  swaps.forEach(([a,b])=>t=t.replace(a,b));
+  t=t.replace(/\bkids\b/gi,'children');
+  if(tone==='formal')t=t.replace(/\bcan't\b/gi,'cannot').replace(/\bdon't\b/gi,'do not').replace(/\bit's\b/gi,'it is').replace(/\bwon't\b/gi,'will not');
+  if(tone==='natural')t=t.replace(/\bfurthermore\b/gi,'also').replace(/\bmoreover\b/gi,'also');
+ }else{
+  const swaps=[[/\bpada masa kini\b/gi,'kini'],[/\bdi mana\b/gi,'yang'],[/\bianya\b/gi,'perkara ini'],[/\bjusteru itu\b/gi,'oleh itu'],[/\bbagi tujuan untuk\b/gi,'untuk'],[/\bianya adalah\b/gi,'perkara ini merupakan']];
+  swaps.forEach(([a,b])=>t=t.replace(a,b));
+  if(tone==='formal')t=t.replace(/\btak\b/gi,'tidak').replace(/\bje\b/gi,'sahaja');
+ }
+ return t.replace(/([.!?])\s*([a-z])/g,(m,p,c)=>p+' '+c.toUpperCase());
+}
+async function rewrite(){
+ const text=$('humanInput').value.trim();if(!text){$('rewriteOutput').textContent='Please enter text first.';return;}
+ $('rewriteBtn').disabled=true;$('rewriteBtn').textContent='Working...';
+ try{
+  const endpoint=localStorage.getItem('cw_endpoint')||'';
+  if(endpoint){
+   const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,language:$('humanLang').value,tone:$('humanTone').value,model:localStorage.getItem('cw_model')||''})});
+   if(!res.ok)throw new Error('Endpoint returned HTTP '+res.status);
+   const data=await res.json();const out=data.rewrittenText||data.output||data.text;
+   if(!out)throw new Error('Response must include rewrittenText, output or text.');
+   lastRewrite=out;$('rewriteOutput').textContent=out;
+  }else{
+   lastRewrite=offlineRewrite(text,$('humanLang').value,$('humanTone').value);
+   $('rewriteOutput').textContent=lastRewrite+'\n\n[Offline editing suggestions — not generated by an AI model.]';
+  }
+  $('humanWords').textContent=wordCount(lastRewrite)+' words';$('humanChars').textContent=lastRewrite.length+' characters';
+  updateReport();
+ }catch(e){$('rewriteOutput').textContent='Could not use the AI endpoint: '+e.message+'\nCheck your endpoint URL, server availability and CORS settings. Offline mode is available by clearing the endpoint in Settings.';}
+ finally{$('rewriteBtn').disabled=false;$('rewriteBtn').textContent='Improve writing';}
+}
+$('rewriteBtn').onclick=rewrite;$('copyRewrite').onclick=()=>copyText(lastRewrite);$('clearRewrite').onclick=()=>{$('humanInput').value='';$('rewriteOutput').textContent='Your revised text will appear here.';lastRewrite='';};
+$('humanInput').addEventListener('input',()=>{$('humanWords').textContent=wordCount($('humanInput').value)+' words';$('humanChars').textContent=$('humanInput').value.length+' characters';});
+function words(s){return (s.toLowerCase().match(/[a-z0-9\u00c0-\u024f\u0600-\u06ff]+/g)||[])}
+function makeShingles(s,n){const a=words(s),set=new Set();for(let i=0;i<=a.length-n;i++)set.add(a.slice(i,i+n).join(' '));return set}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('compareBtn').onclick=()=>{
+ const draft=$('draftText').value.trim(),sources=$('sourceText').value.split(/\n\s*---+\s*\n/).map(s=>s.trim()).filter(Boolean),n=Number($('phraseSize').value);
+ if(!draft){$('plagOutput').textContent='Please paste your document text.';return}if(!sources.length){$('plagOutput').textContent='Please paste at least one reference passage.';return}
+ const base=makeShingles(draft,n);if(!base.size){$('plagOutput').textContent='Not enough text to compare.';return}
+ const results=sources.map((s,i)=>{const ss=makeShingles(s,n),hits=[...base].filter(x=>ss.has(x));return{index:i+1,pct:Math.round(hits.length/base.size*100),hits};}).sort((a,b)=>b.pct-a.pct);
+ const allHits=[...new Set(results.flatMap(r=>r.hits))],overall=Math.round(allHits.length/base.size*100);
+ lastSimilarity={overall,n,results,totalPhrases:base.size,matched:allHits.length};
+ const scoreColor=overall>=40?'#d94b4b':overall>=20?'#e69a35':'#16865b';
+ $('plagOutput').innerHTML=
+ '<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px">'+
+   '<div style="width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient('+scoreColor+' '+overall+'%,#e9edf5 0);position:relative;flex:0 0 auto">'+
+     '<div style="width:88px;height:88px;border-radius:50%;background:#fff;display:grid;place-items:center"><span class="score" style="font-size:30px;color:'+scoreColor+'">'+overall+'%</span></div>'+
+   '</div>'+
+   '<div style="flex:1;min-width:180px"><b style="font-size:17px">Overall similarity</b>'+
+   '<p class="small" style="margin:4px 0">Unique phrase overlap with the reference passages you supplied.</p>'+
+   '<div style="height:10px;background:#e9edf5;border-radius:99px;overflow:hidden"><div style="height:100%;width:'+overall+'%;background:'+scoreColor+';border-radius:99px"></div></div>'+
+   '<p class="small muted" style="margin:5px 0 0">Matched '+allHits.length+' of '+base.size+' unique '+n+'-word phrases.</p></div></div>'+
+ '<div class="stat"><span class="pill">Draft phrases: '+base.size+'</span><span class="pill">Matched phrases: '+allHits.length+'</span><span class="pill">References checked: '+sources.length+'</span></div>'+
+ '<b>Source breakdown</b>'+
+ results.map(r=>'<div style="margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:10px"><div style="display:flex;justify-content:space-between;gap:10px"><b>Reference '+r.index+'</b><b>'+r.pct+'%</b></div><div style="height:7px;background:#e9edf5;border-radius:99px;overflow:hidden;margin:7px 0"><div style="height:100%;width:'+r.pct+'%;background:#6478dc"></div></div><p class="small">'+(r.hits.length?r.hits.slice(0,30).map(h=>'<span class="match">'+escapeHTML(h)+'</span>').join(' · '):'No matching phrases found.')+'</p></div>').join('')+
+ '<p class="small muted" style="margin-top:12px">This is an estimated text-overlap score from the supplied references, not an official Turnitin score or a plagiarism verdict.</p>';
+ updateReport();
+};
+$('webBtn').onclick=()=>{
+ const text=$('draftText').value.trim();if(!text){alert('Paste text first.');return;}
+ const sentences=(text.match(/[^.!?]+[.!?]?/g)||[text]).map(s=>s.trim()).filter(s=>s.split(/\s+/).length>=6);
+ const count=Number($('webPhraseCount').value);if(!sentences.length){alert('Add a longer sentence to search.');return;}
+ sentences.slice(0,count).forEach(s=>window.open('https://www.google.com/search?q='+encodeURIComponent('"'+s+'"'),'_blank','noopener'));
+};
+$('clearPlag').onclick=()=>{$('draftText').value='';$('sourceText').value='';$('plagOutput').textContent='Your comparison report will appear here.';lastSimilarity='';updateReport();};
+$('fileInput').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;const ext=f.name.split('.').pop().toLowerCase();$('fileStatus').textContent='Reading '+f.name+'...';$('extractedText').textContent='Extracting...';
+ try{
+  let text='';
+  if(ext==='txt')text=await f.text();
+  else if(ext==='docx'){
+   if(!window.mammoth)throw new Error('DOCX library did not load. Check your internet connection and reload.');
+   const ab=await f.arrayBuffer();const result=await mammoth.extractRawText({arrayBuffer:ab});text=result.value;
+  }else if(ext==='pdf'){
+   if(!window.pdfjsLib)throw new Error('PDF library did not load. Check your internet connection and reload.');
+   pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+   const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;let pages=[];
+   for(let p=1;p<=pdf.numPages;p++){const page=await pdf.getPage(p);const content=await page.getTextContent();pages.push(content.items.map(x=>x.str).join(' '));}
+   text=pages.join('\n\n');
+  }else throw new Error('Unsupported file. Please choose PDF, DOCX or TXT.');
+  extracted=text.trim();$('extractedText').textContent=extracted||'No text found. This may be a scanned PDF or image-only document.';
+  $('fileStatus').textContent=f.name+' · '+f.size.toLocaleString()+' bytes · '+wordCount(extracted)+' words extracted';
+  $('toHuman').disabled=!extracted;$('toPlag').disabled=!extracted;$('downloadText').disabled=!extracted;
+ }catch(err){$('fileStatus').textContent='Error: '+err.message;$('extractedText').textContent='Could not extract document text.';extracted='';$('toHuman').disabled=true;$('toPlag').disabled=true;$('downloadText').disabled=true;}
+});
+$('toHuman').onclick=()=>{ $('humanInput').value=extracted;document.querySelector('[data-tab="human"]').click();$('humanWords').textContent=wordCount(extracted)+' words';$('humanChars').textContent=extracted.length+' characters';};
+$('toPlag').onclick=()=>{$('draftText').value=extracted;document.querySelector('[data-tab="plag"]').click();};
+$('downloadText').onclick=()=>saveFile('clearwrite-extracted-text.txt',extracted);
+function reportText(){
+ let s='CLEARWRITE AI PRO — REVIEW REPORT\nGenerated: '+new Date().toLocaleString()+'\n\n';
+ s+='NOTICE: This is an independent local review, not an official Turnitin report or institutional decision.\n\n';
+ s+='WRITING REVIEW\n'+(lastRewrite||'No writing revision has been generated.')+'\n\n';
+ s+='SIMILARITY REVIEW\n';
+ if(lastSimilarity){s+='Unique phrase overlap: '+lastSimilarity.overall+'%\nPhrase length: '+lastSimilarity.n+' words\nMatched phrases: '+lastSimilarity.matched+' / '+lastSimilarity.totalPhrases+'\n';lastSimilarity.results.forEach(r=>s+='Reference '+r.index+': '+r.pct+'% overlap\nMatching phrases: '+r.hits.join(' | ')+'\n');}
+ else s+='No similarity comparison has been run.\n';
+ return s;
+}
+function updateReport(){$('reportSummary').textContent=reportText();}
+$('downloadReport').onclick=()=>saveFile('clearwrite-review-report.txt',reportText());
+$('printReport').onclick=()=>{const w=window.open('','_blank');if(!w){alert('Allow pop-ups to print the report.');return;}w.document.write('<pre style="white-space:pre-wrap;font:14px/1.5 Arial;padding:24px">'+escapeHTML(reportText())+'</pre>');w.document.close();w.print();};
+$('saveSettings').onclick=()=>{const url=$('apiEndpoint').value.trim(),model=$('apiModel').value.trim();if(url&&!/^https?:\/\//i.test(url)){alert('Enter a valid http or https endpoint URL.');return;}localStorage.setItem('cw_endpoint',url);localStorage.setItem('cw_model',model);$('settingsStatus').textContent=url?'Endpoint saved on this device.':'Endpoint cleared. Offline mode is active.';};
+$('testEndpoint').onclick=async()=>{
+ const url=$('apiEndpoint').value.trim();if(!url){$('settingsStatus').textContent='Enter your endpoint URL first.';return;}
+ $('settingsStatus').textContent='Testing endpoint...';
+ try{const r=await fetch(url,{method:'OPTIONS'});$('settingsStatus').textContent='Endpoint responded (HTTP '+r.status+'). This does not confirm the rewrite contract; test by rewriting a short paragraph.';}
+ catch(e){$('settingsStatus').textContent='Could not reach endpoint. Check URL, server and CORS: '+e.message;}
+};
+const stored=localStorage.getItem('cw_endpoint')||'';$('apiEndpoint').value=stored;$('apiModel').value=localStorage.getItem('cw_model')||'';
+if(stored)$('settingsStatus').textContent='Saved endpoint loaded from this device.';
+</script>
+</body></html>
